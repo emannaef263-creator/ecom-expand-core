@@ -23,6 +23,7 @@ export const action = async ({ request }) => {
     });
     return Response.json({ aiResult: parsed });
   } catch (err) {
+    if (err instanceof Response) return err;
     return Response.json({ error: String(err.message || err) }, { status: 200 });
   }
 };
