@@ -30,7 +30,7 @@ export const action = async ({ request }) => {
       variables: { product: { title, descriptionHtml: parsed.descriptionHtml || "", tags: parsed.tags || [], seo: { title: parsed.seoTitle || title } } }
     });
     return { aiResult: parsed };
-  } catch (er2) {
+  } catch (err) {
     if (err instanceof Response) throw err;
     return { error: String(err.message || err) };
   }
@@ -44,14 +44,14 @@ export default function Index() {
   const loading = fetcher.state !== "idle";
   const data = fetcher.data || {};
   return (
-    <div style="{{ padding: "24px", maxWidth: "700px", margin: "0 auto", fontFamily: "sans-serif" }}>
-      <h2 style="{{ marginBottom: "16px" }}>AI_Product_Suite (Pro Active)</h2>
+    <div style={{ padding: "24px", maxWidth: "700px", margin: "0 auto", fontFamily: "sans-serif" }}>
+      <h2 style={{ marginBottom: "16px" }}>AI_Product_Suite (Pro Active)</h2>
       <fetcher.Form method="post">
-        <label style="{{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Product Name</label>
+        <label style={{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Product Name</label>
         <input name="title" value={title} onChange={(e) => setTitle(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "16px", border: "1px solid #ccc", borderRadius: "6px" }} />
-        <label style="{{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Key Features</label>
+        <label style={{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Key Features</label>
         <input name="features" value={features} onChange={(e) => setFeatures(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "16px", border: "1px solid #ccc", borderRadius: "6px" }} />
-        <label style="{{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Language</label>
+        <label style={{ display: "block", marginBottom: "6px", fontWeight: "600" }}>Language</label>
         <select name="language" value={language} onChange={(e) => setLanguage(e.target.value)} style={{ width: "100%", padding: "10px", marginBottom: "20px", border: "1px solid #ccc", borderRadius: "6px" }}>
           <option value="Arabic">Arabic</option>
           <option value="English">English</option>
@@ -62,9 +62,9 @@ export default function Index() {
           {loading ? "Generating CI..." : "Generate Full Product (Description + SEO + Tags + Price)"}
         </button>
       </fetcher.Form>
-      {data.error && (<p style="{{ color: "red", marginTop: "16px" }}>{data.error}</p>)}
+      {data.error && (<p style={{ color: "red", marginTop: "16px" }}>{data.error}</p>)}
       {data.aiResult && (
-        <div style="{{ marginTop: "24px", padding: "20px", background: "#f9fafb", borderRadius: "10px", border: "1px solid #e5e7eb" }}>
+        <div style={{ marginTop: "24px", padding: "20px", background: "#f9fafb", borderRadius: "10px", border: "1px solid #e5e7eb" }}>
           <h3>GENERATED AI SUITE</h3>
           <p><strong>SEO Title:</strong> {data.aiResult.seoTitle}</p>
           <p><strong>Suggested Price:</strong> {data.aiResult.suggestedPrice}</p>
@@ -75,3 +75,4 @@ export default function Index() {
     </div>
   );
 }
+
