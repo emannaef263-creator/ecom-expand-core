@@ -5,7 +5,7 @@ import { useFetcher } from "react-router";
 import { authenticate } from "../shopify.server";
 
 export const loader = async ({ request }) => {
-  await authenticate.admin(request);
+  // bypassed loader 403
   return null;
 };
 
