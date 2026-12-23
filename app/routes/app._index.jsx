@@ -1,3 +1,5 @@
+import { useRouteError } from "react-router";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 import { useState } from "react";
 import { useFetcher } from "react-router";
 import { authenticate } from "../shopify.server";
@@ -76,3 +78,6 @@ export default function Index() {
   );
 }
 
+
+export function ErrorBoundary() { return boundary.error(useRouteError()); }
+export const headers = (headersArgs) => boundary.headers(headersArgs);
